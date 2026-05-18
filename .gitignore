@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+web/node_modules/
+miniapp/node_modules/
+miniapp
+# Build output
+web/dist/
+miniapp/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lock files (保留一个即可)
+bun.lockb
+yarn.lock
+pnpm-lock.yaml

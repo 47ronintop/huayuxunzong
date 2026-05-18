@@ -1,0 +1,19 @@
+{
+  "name": "china-map-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "生产级 H5 + 微信小程序壳架构",
+  "scripts": {
+    "dev:web": "cd web && npm run dev",
+    "build:web": "cd web && npm run build",
+    "preview:web": "cd web && npm run preview",
+    "lint:web": "cd web && npm run lint",
+    "test:web": "cd web && npm run test",
+    "dev:miniapp": "cd miniapp && npm run dev",
+    "build:miniapp": "cd miniapp && npm run build",
+    "dev": "npm run dev:web",
+    "build": "npm run build:web",
+    "start": "npx concurrently -n web,miniapp -c blue,green \"npm run dev:web\" \"npm run dev:miniapp\""
+  },
+  "workspaces": []
+}

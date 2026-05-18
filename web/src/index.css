@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 中国时空猜地 - 古典水墨风设计系统 */
+
+@layer base {
+  :root {
+    --background: 38 35% 96%;
+    --foreground: 25 30% 15%;
+
+    --card: 36 40% 98%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 36 40% 98%;
+    --popover-foreground: 25 30% 15%;
+
+    --primary: 0 60% 38%;
+    --primary-foreground: 38 35% 96%;
+    --primary-glow: 0 65% 50%;
+
+    --secondary: 35 25% 88%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 35 20% 90%;
+    --muted-foreground: 25 15% 40%;
+
+    --accent: 38 55% 55%;
+    --accent-foreground: 25 30% 15%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 35% 96%;
+
+    --border: 30 20% 80%;
+    --input: 30 20% 85%;
+    --ring: 0 60% 38%;
+
+    --radius: 0.75rem;
+
+    --ink: 25 25% 12%;
+    --paper: 38 40% 95%;
+    --seal: 0 65% 42%;
+    --gold: 38 60% 50%;
+
+    --gradient-paper: linear-gradient(180deg, hsl(38 45% 97%), hsl(36 35% 92%));
+    --gradient-ink: linear-gradient(135deg, hsl(25 30% 18%), hsl(25 25% 8%));
+    --gradient-seal: linear-gradient(135deg, hsl(0 65% 45%), hsl(0 70% 35%));
+
+    --shadow-paper: 0 4px 20px -4px hsl(25 30% 15% / 0.15), 0 1px 3px hsl(25 30% 15% / 0.08);
+    --shadow-deep: 0 20px 60px -20px hsl(25 30% 15% / 0.4);
+    --shadow-seal: 0 4px 16px -4px hsl(0 60% 38% / 0.4);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 38 35% 92%;
+    --card: 25 25% 12%;
+    --card-foreground: 38 35% 92%;
+    --popover: 25 25% 12%;
+    --popover-foreground: 38 35% 92%;
+    --primary: 0 65% 55%;
+    --primary-foreground: 38 35% 96%;
+    --secondary: 25 20% 18%;
+    --secondary-foreground: 38 35% 92%;
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 15% 65%;
+    --accent: 38 55% 55%;
+    --accent-foreground: 25 30% 15%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 38 35% 96%;
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 0 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    background-image:
+      radial-gradient(at 20% 10%, hsl(38 50% 88% / 0.6) 0, transparent 50%),
+      radial-gradient(at 80% 90%, hsl(35 40% 85% / 0.5) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  .paper-card {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: var(--shadow-paper);
+    background-image: var(--gradient-paper);
+  }
+  .seal-btn {
+    background: var(--gradient-seal);
+    @apply text-primary-foreground font-semibold tracking-widest;
+    box-shadow: var(--shadow-seal);
+    transition: var(--transition-smooth);
+  }
+  .seal-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -4px hsl(0 60% 38% / 0.5);
+  }
+  .ink-text {
+    color: hsl(var(--ink));
+  }
+}
+
+@layer utilities {
+  /* ============================================================
+   * 100dvh 适配（微信 iOS WebView 解决 100vh 含工具栏问题）
+   *
+   * 注意：小程序 Android X5 内核中 -webkit-fill-available 可能返回 0
+   * 因此以下仅使用 100vh + optional 100dvh，去掉 fill-available
+   * ============================================================ */
+  .min-h-screen-dvh {
+    min-height: 100vh;
+  }
+  @supports (min-height: 100dvh) {
+    .min-h-screen-dvh {
+      min-height: 100dvh;
+    }
+  }
+
+  .h-screen-dvh {
+    height: 100vh;
+  }
+  @supports (height: 100dvh) {
+    .h-screen-dvh {
+      height: 100dvh;
+    }
+  }
+
+  /* ============================================================
+   * Skeleton 无限滑动动画
+   * ============================================================ */
+  @keyframes slide-indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(400%);
+    }
+  }
+  .animate-slide-indeterminate {
+    animation: slide-indeterminate 1.8s ease-in-out infinite;
+  }
+}
+
