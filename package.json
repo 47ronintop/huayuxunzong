@@ -14,6 +14,5 @@
     "dev": "npm run dev:web",
     "build": "npm run build:web",
     "start": "npx concurrently -n web,miniapp -c blue,green \"npm run dev:web\" \"npm run dev:miniapp\""
-  },
-  "workspaces": []
+  }
 }

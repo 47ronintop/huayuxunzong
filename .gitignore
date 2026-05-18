@@ -2,7 +2,10 @@
 node_modules/
 web/node_modules/
 miniapp/node_modules/
-miniapp
+
+# MiniProgram (微信小程序)
+miniapp/
+
 # Build output
 web/dist/
 miniapp/dist/
@@ -23,8 +26,3 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
-
-# Lock files (保留一个即可)
-bun.lockb
-yarn.lock
-pnpm-lock.yaml
